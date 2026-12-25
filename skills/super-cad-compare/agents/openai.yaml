@@ -1,0 +1,4 @@
+interface:
+  display_name: "SuperCAD · 图纸对比"
+  short_description: "逐层比对新旧建筑图，区分方案变化与新版错漏，生成闭环图文报告"
+  default_prompt: "用 $super-cad-compare 独立逐层对比这两版图纸，排除修改批注，追查异位引图和真实墙门，出一份完整的可视化报告。"

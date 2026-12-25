@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAD 文字避让 · 实机截图对比</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 "Microsoft YaHei UI",sans-serif;margin:0;color:#1c313b;background:#f3f5f7}main{padding:1.5vw 2.4vw;margin:auto;max-width:2400px}header,nav,figcaption,dialog div{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:space-between}h1{font-size:22px}h2{font-size:18px}p{white-space:pre-wrap;overflow-wrap:anywhere}button,select,input,a{font:inherit;background:white;color:inherit;border:1px solid #cdd7de;border-radius:6px;padding:7px 11px;min-width:0;max-width:100%}button,select,a{cursor:pointer}button:hover,a:hover{border-color:#137764}a{font-size:13px;text-decoration:none}#mode{color:white;background:#126457}nav{background:white;padding:12px;border-radius:8px}#pick{flex:1;min-width:170px}#pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}figure{margin:0;background:white;border-radius:8px;overflow:hidden;border:1px solid #dde4e9}figcaption{padding:9px 14px}img{display:block;width:100%;cursor:zoom-in}small{color:#566877}#note{background:white;border-radius:8px;padding:14px}dialog{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:white;background:#141b22}dialog[open]{display:flex;flex-direction:column}dialog div{padding:10px}dialog button{color:#192932}section{flex:1;display:flex;overflow:auto}section img{height:100%;object-fit:contain;margin:auto}section img.full{height:auto;width:auto;flex:none;cursor:zoom-out}@media(max-width:850px){#pair{grid-template-columns:1fr}#pick{flex-basis:100%}main{padding:12px}input{flex:1}}
+.crop{display:block;position:relative;overflow:hidden;background:#000}
+.crop img{position:absolute;max-width:none}
+.crop i{position:absolute;pointer-events:none;border:2px solid #ff6251;outline:1px solid #0009;border-radius:7px}
+.crop.C i{border-color:#24ffd0}.crop.hold i{border-color:#ffbb40}.unmarked .crop i{display:none}
+#pair.solo{grid-template-columns:minmax(0,760px);justify-content:center}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{break-inside:avoid;margin:0 0 12px;border-bottom:1px solid #ddd}
+.row h2{font-size:15px;margin:0}.row p{margin:3px 0 8px;font-size:13px}
+.row:not(.duoRow){display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:center}
+.row figcaption{font-size:13px;padding:4px 8px}.row img{cursor:default}
+.row .crop{max-width:100%}
+@page{size:A4;margin:12mm}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body,main{background:white;padding:0}main>nav,main>header,main>article,#empty,#markers,dialog{display:none!important}}
+</style>
+<main><header><h1>CAD 文字避让 · 实机截图对比</h1><select id="mode" aria-label="对比阶段"><option value="AC">原图与最终稿</option></select></header>
+<nav><input type="search" id="q" aria-label="搜索" placeholder="编号、图区、文字"><select id="filter" aria-label="复核类型"><option value="">全部位置</option></select><select id="pick" aria-label="位置"></select><button id="prev">← 上一处</button><span id="counter"></span><button id="next">下一处 →</button></nav>
+<p id="empty" hidden>没有匹配的位置。<button id="clear">清除筛选</button></p>
+<button id="markers" hidden>隐藏定位框</button>
+<article><h2 id="heading"></h2><div id="pair">
+<figure><figcaption><strong id="l0"></strong><a id="a0">下载原图</a></figcaption><img id="i0" alt="修改前截图"></figure>
+<figure><figcaption><strong id="l1"></strong><a id="a1">下载原图</a></figcaption><img id="i1" alt="修改后截图"></figure></div>
+<p id="note"></p><small id="info"></small><br><small>点击截图查看原图，空格切换前后，方向键切换位置，Esc 退出。穿框风险需结合实际字形和构件归属核对。</small></article><div id="pages"></div></main>
+<dialog><div><strong id="label"></strong><button id="swap">切换前后</button><button id="pixel">原始像素</button><button id="exit">关闭</button></div><section><img id="zoom" alt="放大截图"></section></dialog>
+<script>
+const rows=@@VIEWS@@, $=id=>document.getElementById(id),dialog=document.querySelector('dialog'),names={A:'修改前 · 原始图纸',B:'首次避让后 · 复核前',C:'修改后 · 最终稿'};
+const title=d=>[d.id,d.zone,d.display==='single'&&d.text?[...new Set(d.text.split(' / '))].join(' / '):d.text].filter(Boolean).join('　·　');
+const solo=d=>d.display==='single'||d.display==='hold';
+const caption=(d,s)=>d.display==='single'?'去重后 · 保留一份':d.display==='hold'?'原位保留 · 待核':names[s];
+const note=d=>[d.risk==='1'?'穿框待核':'',d.large==='1'?'大位移':'',d.note||(d.display==='single'?'同文同位，已隐藏重复显示。':'')].filter(Boolean).join('　');
+function position(d,s,img){
+ const el=document.createElement('span');el.append(img);img.src=d.files[s];img.alt=d.id+' '+caption(d,s);
+ if(!d.boxes)return el;
+ const [W,H]=d.size, boxes=Object.values(d.boxes).flat();
+ const x=Math.min(...boxes.map(b=>b[0])),y=Math.min(...boxes.map(b=>b[1]));
+ const right=Math.max(...boxes.map(b=>b[0]+b[2])),bottom=Math.max(...boxes.map(b=>b[1]+b[3]));
+ const w=Math.min(W,Math.max(250,(right-x)*1.55,(bottom-y)*2.8)),h=Math.min(H,Math.max(w/2,(bottom-y)*1.35));
+ const l=Math.min(W-w,Math.max(0,(x+right-w)/2)),t=Math.min(H-h,Math.max(0,(y+bottom-h)/2));
+ el.className='crop '+s+' '+d.display;el.style.aspectRatio=w+'/'+h;
+ Object.assign(img.style,{width:100*W/w+'%',height:100*H/h+'%',left:-100*l/w+'%',top:-100*t/h+'%'});
+ for(const [a,b,c,e]of d.boxes[s]){
+  const ring=document.createElement('i');
+  Object.assign(ring.style,{left:100*(a-l)/w+'%',top:100*(b-t)/h+'%',width:100*c/w+'%',height:100*e/h+'%'});
+  el.append(ring)
+ }
+ return el
+}
+function sheets(){
+ const block=document.createDocumentFragment();
+ for(const d of rows){
+  const row=document.createElement('div'),info=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p'),images=document.createElement('div');
+  h.textContent=title(d);p.textContent=note(d);info.append(h,p);
+  row.className='row'+(solo(d)?'':' duoRow');if(!solo(d))images.className='duo';
+  for(const s of solo(d)?'C':'AC'){
+   const figure=document.createElement('figure'),cap=document.createElement('figcaption');
+   cap.textContent=caption(d,s);figure.append(cap,position(d,s,new Image()));images.append(figure)
+  }
+  row.append(info,images);block.append(row)
+ }
+ $('pages').replaceChildren(block)
+}
+$('markers').onclick=()=>{$('markers').textContent=$('pair').classList.toggle('unmarked')?'显示定位框':'隐藏定位框'};
+let list=rows,cur=rows.find(d=>d.id===decodeURIComponent(location.hash.slice(1)))||rows[0],side=0;
+if(rows[0].files.B)$('mode').append(new Option('最近一次修正前后','BC'),new Option('首次避让前后','AB'));
+for(const [key,txt] of [['risk','穿框风险'],['large','大位移']])if(rows.some(d=>d[key]==='1'))$('filter').add(new Option(txt,key));
+function zoom(){const s=$('mode').value[side];$('zoom').src=cur.files[s];$('label').textContent=cur.id+'　'+names[s]}
+function draw(){
+ $('empty').hidden=!!list.length;document.querySelector('article').hidden=!list.length;$('markers').hidden=true;
+ $('counter').textContent=(list.indexOf(cur)+1)+' / '+list.length;
+ $('prev').disabled=$('next').disabled=list.length<2;if(!list.length)return;
+ $('pick').value=cur.id;$('heading').textContent=title(cur);
+ const single=solo(cur);
+ $('pair').classList.toggle('solo',single);$('l0').closest('figure').hidden=single;
+ $('markers').hidden=!cur.boxes;$('mode').disabled=single;
+ if(single){$('mode').value='AC';side=1}
+ Array.from($('mode').value).forEach((s,i)=>{
+  const img=$('i'+i),old=img.parentElement.tagName==='SPAN'?img.parentElement:img;
+  const next=new Image();next.id=img.id;next.onclick=img.onclick;
+  $('l'+i).textContent=caption(cur,s);$('a'+i).href=cur.files[s];$('a'+i).download=cur.id+'-'+s+'.png';
+  old.replaceWith(position(cur,s,next))
+ });
+ $('note').textContent=note(cur);$('note').hidden=!$('note').textContent;
+ $('info').textContent='视口中心 '+cur.view.slice(0,2).join(' / ')+'　视口宽高 '+cur.view.slice(2).join(' × ')+'　截图像素 '+cur.size.join(' × ');
+ if(dialog.open)zoom()
+}
+function search(){const f=$('filter').value,q=$('q').value.trim().toLowerCase();list=rows.filter(d=>(!f||d[f]==='1')&&(title(d)+' '+(d.note||'')).toLowerCase().includes(q));
+ $('pick').replaceChildren(...list.map(d=>new Option(title(d),d.id)));if(!list.includes(cur))cur=list[0];draw()}
+function step(n){if(list.length){cur=list[(list.indexOf(cur)+n+list.length)%list.length];draw()}}
+$('q').oninput=$('filter').onchange=search;$('clear').onclick=()=>{$('q').value=$('filter').value='';search()};
+$('pick').onchange=()=>{cur=list[$('pick').selectedIndex];draw()};$('mode').onchange=draw;
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+for(let i=0;i<2;i++)$('i'+i).onclick=()=>{side=i;zoom();dialog.showModal()};
+$('swap').onclick=()=>{side=1-side;zoom()};$('exit').onclick=()=>dialog.close();
+$('pixel').onclick=$('zoom').onclick=()=>{const full=$('zoom').classList.toggle('full'),v=$('zoom').parentElement;$('pixel').textContent=full?'适应窗口':'原始像素';v.scrollTo((v.scrollWidth-v.clientWidth)/2,(v.scrollHeight-v.clientHeight)/2)};
+document.onkeydown=e=>{if(e.target.matches('input,select'))return;if(dialog.open&&e.code==='Space'){e.preventDefault();$('swap').click()}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}};search()
+if(location.hash==='#print-all'){
+ document.querySelectorAll('main>header,main>nav,main>article,#markers,#empty').forEach(el=>el.remove());
+ sheets();
+ Promise.all([...document.querySelectorAll('#pages img')].map(im=>im.decode())).then(()=>document.body.dataset.print='ready',()=>document.body.dataset.print='failed')
+}else{
+ window.addEventListener('beforeprint',sheets);
+ window.addEventListener('afterprint',()=>$('pages').replaceChildren())
+}
+</script></html>

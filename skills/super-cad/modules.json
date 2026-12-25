@@ -1,0 +1,8 @@
+{
+  "modules": [
+    "super-cad-preflight",
+    "super-cad-residential",
+    "super-cad-review",
+    "super-cad-compare"
+  ]
+}

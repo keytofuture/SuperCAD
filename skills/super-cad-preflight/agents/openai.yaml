@@ -1,0 +1,4 @@
+interface:
+  display_name: "SuperCAD · 出图前图面复核与出图辅助"
+  short_description: "复核压叠、错漏标注、图框图签和跨图关系，按图框分张导出成套 PDF"
+  default_prompt: "用 $super-cad-preflight 做出图前图面复核，列出逐张问题和未核实项，再按图框和目录顺序导出分张及带书签的成套 PDF。"

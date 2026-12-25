@@ -1,0 +1,657 @@
+{
+  "schema": "supercad.provenance.v1",
+  "project": "SuperCAD",
+  "version": "1.0.0",
+  "author": "Huang Yingqi (Key)",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "license_url": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+  "acknowledgments": [
+    {
+      "name": "Huang Lin (黄林)",
+      "contribution": "Open-source schematic CAD Skill foundation that inspired SuperCAD"
+    }
+  ],
+  "generated_at_utc": "2026-12-25T09:55:26+00:00",
+  "self_excluded_files": [
+    "PROVENANCE.json"
+  ],
+  "file_count": 156,
+  "bundle_root_sha256": "78774cb466c7c9a7b16f4b68edc2096f130ce90a4e954f4092595d7d5aaae028",
+  "structural_commitments": {
+    "python_ast_fingerprint_sha256": "d617f46b511da1c5e6de621e1266544671af82a00b1a02d988ec5df3d1cf4ed4",
+    "python_indexed_files": 95,
+    "markdown_winnowing_sha256": "0fce15f902297f77b17d1844e8b61eea05419158433f5693dc5ceaa2720ce26f",
+    "markdown_indexed_files": 44,
+    "web_asset_winnowing_sha256": "dd849527e495b21dcd71dc093c1019cb9b10664e7fc12460123b19c6f8c3408e",
+    "web_indexed_files": 6,
+    "domain_anchors_sha256": "eae661dc90cd98830ffc9ebd44e32016011d811bddc26c0b00efddbc6e7e4d89",
+    "layer_table_count": 124,
+    "criteria_rule_count": 59
+  },
+  "files": {
+    ".gitignore": {
+      "sha256": "9ab76908cbbffc4d27643ad289ea58614923ba50c7b5a79426a99645ec5d8ab0",
+      "bytes": 571
+    },
+    "install.ps1": {
+      "sha256": "299e344c8a6932908440cc3fd2e43c20f274dd3d6c3a939f29fc49d2a7429375",
+      "bytes": 7846
+    },
+    "LICENSE": {
+      "sha256": "ffcca38841adb694b6f380647e15f17c446a4d1656fed51a1e2041d064c94cc8",
+      "bytes": 4563
+    },
+    "NOTICE.md": {
+      "sha256": "4324b56be6e577aac6fac80da176ebea247078f3a825e764a021822387e5ef29",
+      "bytes": 3113
+    },
+    "README.md": {
+      "sha256": "e5888babff1dfbae9b854fef50ffd46a69c396b7481b57228f6ebbe8eb319274",
+      "bytes": 7480
+    },
+    "skills/super-cad/agents/openai.yaml": {
+      "sha256": "115ef0682bd2523aa2259d833d0331ea42d50c6c65d354aa21632260e55aca97",
+      "bytes": 309
+    },
+    "skills/super-cad/modules.json": {
+      "sha256": "9728311816173478e09088c82e54159958b41f8576a4211d3edf86b42a102479",
+      "bytes": 127
+    },
+    "skills/super-cad/references/membership.md": {
+      "sha256": "0363adc29d20f6c16feb939ff8cc9cc1832c9850291cb153df5006ac432f8b11",
+      "bytes": 2958
+    },
+    "skills/super-cad/references/session.md": {
+      "sha256": "a54935e1541a9329ab6a4f529b0904b31851fea3ae53ee0a67f9e37eef7f992e",
+      "bytes": 9501
+    },
+    "skills/super-cad/scripts/cad_pack.py": {
+      "sha256": "fac68a70467e81b2729abb5cce501d34b27040e0d78ecc64f436e267a002a1bb",
+      "bytes": 9483
+    },
+    "skills/super-cad/scripts/test_cad_pack.py": {
+      "sha256": "acd43478a185dcda763d8eaeac9342af51efa1bb857883e6dab603624fee4b28",
+      "bytes": 15728
+    },
+    "skills/super-cad/SKILL.md": {
+      "sha256": "8da930b548d1dddf53e15bcfabce6e64f192e4bf2f4aa1d5a730e25269e736ec",
+      "bytes": 3122
+    },
+    "skills/super-cad-compare/agents/openai.yaml": {
+      "sha256": "ace26618ddbde37f223aa2715126d4c7cfa0b88a8ea7f478896c25c54c7579d9",
+      "bytes": 341
+    },
+    "skills/super-cad-compare/assets/viewer.html": {
+      "sha256": "4287a8a5bea63e023d339eb52421aa896f1e009234cd70af12fe6ad922052a84",
+      "bytes": 8195
+    },
+    "skills/super-cad-compare/references/delivery.md": {
+      "sha256": "3e9c6ce215dfde9f8d0e9d1a7c5615efe22e55330d91f54cf2a12cd9a87251db",
+      "bytes": 5198
+    },
+    "skills/super-cad-compare/references/evidence.md": {
+      "sha256": "df321c39bb8d60f5047d40be6cdc56665256e33657d2d60b67bfc97e4f8f0541",
+      "bytes": 7437
+    },
+    "skills/super-cad-compare/references/format.md": {
+      "sha256": "f735718816e53110fa9bd5731ae974fe10bec7588c2d16d7f49cdb604626613a",
+      "bytes": 4997
+    },
+    "skills/super-cad-compare/scripts/check_coverage.py": {
+      "sha256": "5892ac94c4b41952df4cb1a2f5fb67d5dc85a96722f6055bccdac816790e6c6b",
+      "bytes": 6747
+    },
+    "skills/super-cad-compare/scripts/print.cjs": {
+      "sha256": "304044a1347daf27e060f2b68cb9c8f5f8157e569ec07a8221df02ac50dbfd4d",
+      "bytes": 2685
+    },
+    "skills/super-cad-compare/scripts/publish.py": {
+      "sha256": "2e58e1b2ff5d57cd6426f141edea673c426726235dfeba93bc434bd9a7b2e6e6",
+      "bytes": 5701
+    },
+    "skills/super-cad-compare/SKILL.md": {
+      "sha256": "b37b7244c873b1e3d4fad034f77fc785f9a170df9787441420bea4fd293c6fc6",
+      "bytes": 4181
+    },
+    "skills/super-cad-preflight/agents/openai.yaml": {
+      "sha256": "d8e4a4f1550bd43a1c54cb1126ead9c1918ba48bef8edf7004aee8d414c33a84",
+      "bytes": 369
+    },
+    "skills/super-cad-preflight/assets/compare.html": {
+      "sha256": "022d361850d473e763b6053c74c49e6c6f5736cda9dffeaf186a82a6df562019",
+      "bytes": 10124
+    },
+    "skills/super-cad-preflight/references/dwg.md": {
+      "sha256": "52c3151206ea0acba3581ca94f5a5516660c92bc21fc3ba9af220981606f9acc",
+      "bytes": 10458
+    },
+    "skills/super-cad-preflight/references/plot.md": {
+      "sha256": "5535064b077980d804be9b7ddc324db1d65b397338b69ba73e0743dccc84e2cc",
+      "bytes": 12874
+    },
+    "skills/super-cad-preflight/references/preflight.md": {
+      "sha256": "46ce305a374347597d90fb39dffb9cd31426776811e41a2c983a6d69f9a01d9f",
+      "bytes": 9041
+    },
+    "skills/super-cad-preflight/references/screenshots.md": {
+      "sha256": "c85329c445e891fc1168b958fbc3a7a2eab917503d3d4c6911ad18e0c0060a59",
+      "bytes": 9341
+    },
+    "skills/super-cad-preflight/scripts/assemble_set.py": {
+      "sha256": "47a49e3cde25db598fa54e8bbd85143f6b98d1fa7f217943413138d7597ace87",
+      "bytes": 14068
+    },
+    "skills/super-cad-preflight/scripts/find_frames.py": {
+      "sha256": "1eae79e9cb771b2de1e67438686cbb90cef21c72f570615b00ec20732640c299",
+      "bytes": 4954
+    },
+    "skills/super-cad-preflight/scripts/plot_frames.py": {
+      "sha256": "01d70b338961fb6e192fb8445d0c5ff61cea2f3c4ea977780b041f96918d823c",
+      "bytes": 8891
+    },
+    "skills/super-cad-preflight/scripts/prepress.py": {
+      "sha256": "81185f87bcd71cb2d682fa51c461856a03a1419f482599ca7d3ac54f70672446",
+      "bytes": 16266
+    },
+    "skills/super-cad-preflight/scripts/verify_views.py": {
+      "sha256": "c0c6439e2aca736acdb388bbebadbf217184e3076820077a62e044d54c881133",
+      "bytes": 8124
+    },
+    "skills/super-cad-preflight/SKILL.md": {
+      "sha256": "12797cf5b7cee255c6b37634427906d342f722888f3ff77d40353c0c02257bd9",
+      "bytes": 8774
+    },
+    "skills/super-cad-preflight/tests/test_focus.py": {
+      "sha256": "fd3b0d730d3b932e8a13fafa2bea9ca4cb40b42a73dd3574fd4e6be6d9088ee8",
+      "bytes": 19217
+    },
+    "skills/super-cad-preflight/tests/test_prepress.py": {
+      "sha256": "c261c26a0391619aaf05a3fd897fa48c3baef213ec3f4674a8b606fc47c69322",
+      "bytes": 9869
+    },
+    "skills/super-cad-residential/agents/openai.yaml": {
+      "sha256": "8e4b8151afe96ac60ce68029731c941bce76cc100725f5beb53accab10b4b8c4",
+      "bytes": 905
+    },
+    "skills/super-cad-residential/assets/styles/arch-default.ctb": {
+      "sha256": "fcef0cf96995a348e07696d63fe0fd5a234770f4dffd59b2f8e109757f1fe33b",
+      "bytes": 4400
+    },
+    "skills/super-cad-residential/assets/templates/frames.example.json": {
+      "sha256": "7b4f436022fee13888e897eb81f4190f634bce765249a71a07bf0109d7274aa9",
+      "bytes": 900
+    },
+    "skills/super-cad-residential/assets/templates/frames.iso.json": {
+      "sha256": "8010d59df4a7b2daf64abcefe527f821fc04470d456a17b8a1bcd24891e22669",
+      "bytes": 1849
+    },
+    "skills/super-cad-residential/assets/templates/README.md": {
+      "sha256": "3bb02d8bf80be248b08eb78ede85e00074105e50e4d9fc2fae1479f9deeeb359",
+      "bytes": 1907
+    },
+    "skills/super-cad-residential/assets/templates/user/.gitignore": {
+      "sha256": "d817096856a1af4dcfbf80cdc5a39c29e97179b14d585bbeac903e0de73001cb",
+      "bytes": 118
+    },
+    "skills/super-cad-residential/references/checks.md": {
+      "sha256": "8b48834714ac40151c1293681dc71891e6fef61051936d7b3b73dd0dcce595f0",
+      "bytes": 16151
+    },
+    "skills/super-cad-residential/references/edit.md": {
+      "sha256": "78935467209dbdb0e9fba5c631a6adfc61feac7875cad6448eb363da688ad952",
+      "bytes": 8701
+    },
+    "skills/super-cad-residential/references/joints.md": {
+      "sha256": "327b1fe5818186493b7ef168fa9175fced0c2c7559de0bb95732f9d00b9c3e2f",
+      "bytes": 6255
+    },
+    "skills/super-cad-residential/references/layers.csv": {
+      "sha256": "4555b2abe172dc93283164ec4861c870d3dc544f38735512c62749b97fabde6d",
+      "bytes": 10347
+    },
+    "skills/super-cad-residential/references/plan.md": {
+      "sha256": "ab14dcab63c404182d19b16f0fcad34e7a10f429d287fb72db2c897900e71c5a",
+      "bytes": 9457
+    },
+    "skills/super-cad-residential/references/runtime.md": {
+      "sha256": "52b57fd8442a6546dff1216d4b921cf13f0f95bfffbd4dca2eec79e25e1555be",
+      "bytes": 11523
+    },
+    "skills/super-cad-residential/references/sheets.md": {
+      "sha256": "13af27ac01bc123875b02b6ecb23fba0642bdde06943e6084a98bee581c22cbe",
+      "bytes": 5927
+    },
+    "skills/super-cad-residential/references/stairs.md": {
+      "sha256": "fdba766d9c908b38b9e8adba51a8efe2a03be616efb9da5379b035aefe352236",
+      "bytes": 7852
+    },
+    "skills/super-cad-residential/references/standards.md": {
+      "sha256": "48b4c3d6b2c49cbe6be17b8cb40520e350067f4f6279dfce5756b69b95c3c665",
+      "bytes": 4862
+    },
+    "skills/super-cad-residential/references/views.md": {
+      "sha256": "8ee83dfe0b5a259bb54cf8f565ac89b87d872b409c443b6283d3e6d0960ed8fb",
+      "bytes": 5036
+    },
+    "skills/super-cad-residential/scripts/area_check.py": {
+      "sha256": "c0833653506a189157e8a3f1172dab135a2fd0894df7796b380f3cac0b4950fc",
+      "bytes": 7104
+    },
+    "skills/super-cad-residential/scripts/audit_wall_edges.py": {
+      "sha256": "5a819ab3c5b9a18a9a5a06241626d8da4cf8ca7fc5dc6570be0d64a1909db446",
+      "bytes": 9795
+    },
+    "skills/super-cad-residential/scripts/cad_live.py": {
+      "sha256": "471d9608a083425f4a85272a8c59a9e32f3eafc1b89fcc15c093583c2ee3cc20",
+      "bytes": 8103
+    },
+    "skills/super-cad-residential/scripts/closeup_check.py": {
+      "sha256": "8a5e52d05c0c1218b41d62827135112a61769f869226e0f9ac0c11443e6b9203",
+      "bytes": 3137
+    },
+    "skills/super-cad-residential/scripts/component_style.py": {
+      "sha256": "c758ee1057396a3908e0ec2892d24c67a4524f127f625c510833250e163ae058",
+      "bytes": 4976
+    },
+    "skills/super-cad-residential/scripts/frame_check.py": {
+      "sha256": "421183d1af8217c02e6aa4bda485853018900a862fa94c8e9184ef7b34264c3a",
+      "bytes": 8666
+    },
+    "skills/super-cad-residential/scripts/joint_check.py": {
+      "sha256": "99cccf541103392927195538c0beb76f00702e3db3ce42359f12c6d0b6e8f608",
+      "bytes": 13515
+    },
+    "skills/super-cad-residential/scripts/native_audit.py": {
+      "sha256": "aae88cc91272a878366a4d51e7677bcafc88adad6ebee1ec4b8adbdb7d7a8b9a",
+      "bytes": 14953
+    },
+    "skills/super-cad-residential/scripts/overlay_check.py": {
+      "sha256": "acb4c96e5cb83957b1b331051e70f3bf0a9cb4e7cbf4adad7bd9b12f4e05f484",
+      "bytes": 8022
+    },
+    "skills/super-cad-residential/scripts/plan_objects.py": {
+      "sha256": "bf3967b2731df2d4738435040cdd8618afc8feb925f10e3b2cb59f605bf4c6ae",
+      "bytes": 4425
+    },
+    "skills/super-cad-residential/scripts/rail_style.py": {
+      "sha256": "51de1d611cdb24922e1de044d4fa77280a65903d04089b0113c02a5b8b433b7b",
+      "bytes": 8746
+    },
+    "skills/super-cad-residential/scripts/room_check.py": {
+      "sha256": "df3331713e8946dd46c99759a17223185d198e33d785764088d1dd470fffd9a4",
+      "bytes": 2230
+    },
+    "skills/super-cad-residential/scripts/setup_titleblock.py": {
+      "sha256": "341551f545d7db4c9d31e6077933502f96922f9eca0e7c80228938674706e9c6",
+      "bytes": 6277
+    },
+    "skills/super-cad-residential/scripts/stair_check.py": {
+      "sha256": "339202209c975c364adff6f380fe2d8bc5c63d5d079e5edbc7d173be50c94405",
+      "bytes": 11344
+    },
+    "skills/super-cad-residential/scripts/swing_check.py": {
+      "sha256": "9cc1c26d5724caeda6d24650483bfde818a778738e60492b00fe19d7194139de",
+      "bytes": 1989
+    },
+    "skills/super-cad-residential/scripts/tarch_background.py": {
+      "sha256": "4c2562685d067aad97388f698f28c0f27595847551d4bbff5ee1b1ea70e46f59",
+      "bytes": 7086
+    },
+    "skills/super-cad-residential/SKILL.md": {
+      "sha256": "34c7ecfbffd422931fcffecec580849c7aca4bef88e1913bf5a5eb6fcf95777c",
+      "bytes": 6716
+    },
+    "skills/super-cad-residential/tests/test_area_check.py": {
+      "sha256": "fb99cb0ae5e340827a663ede202b9f9e6d25d063d91b9d1b7f5e9a75463d5b8e",
+      "bytes": 3972
+    },
+    "skills/super-cad-residential/tests/test_cad_live.py": {
+      "sha256": "d6ef86ed499928976e4b314ac038687a7326067b08b0e169109da55bc748519d",
+      "bytes": 4639
+    },
+    "skills/super-cad-residential/tests/test_closeups.py": {
+      "sha256": "5331c134af7d983bb23bc529805edb2a55b1d4a6e8d3b10cdb7ec5a5bb8a9244",
+      "bytes": 4646
+    },
+    "skills/super-cad-residential/tests/test_component_style.py": {
+      "sha256": "8be81f1cf75393cba539c82e60cf22fa93a47c9db73a9eaceb04d447eb3296a4",
+      "bytes": 6238
+    },
+    "skills/super-cad-residential/tests/test_floor_share.py": {
+      "sha256": "bcae0db1e9ada33271428cae19057c9fed8356e8b1fa332e6352e1435aa04e76",
+      "bytes": 5839
+    },
+    "skills/super-cad-residential/tests/test_frame_check.py": {
+      "sha256": "9ec506c52e9ba6214705d3b331434e031c483d96d7093c03579e66d2be0e3270",
+      "bytes": 8313
+    },
+    "skills/super-cad-residential/tests/test_joint_check.py": {
+      "sha256": "4ff6f48e3bdc1ed32be9d275d67065cca193a10b724edd49d24e6ddf659411fc",
+      "bytes": 8383
+    },
+    "skills/super-cad-residential/tests/test_plan_objects.py": {
+      "sha256": "d3b3e18bfcc362c5c029cef0bacbc906d44c0f6dc58d72826886e4fd9f0fe083",
+      "bytes": 5776
+    },
+    "skills/super-cad-residential/tests/test_rail_style.py": {
+      "sha256": "954c7d6cac3469b69465a181d79eb63ddf4a542d1870a4db84fa8aca27b89347",
+      "bytes": 8488
+    },
+    "skills/super-cad-residential/tests/test_room_check.py": {
+      "sha256": "3484afde5797b6aebbacd20b557359479dec6ff7c876918a333314f5b460d334",
+      "bytes": 3643
+    },
+    "skills/super-cad-residential/tests/test_stair_check.py": {
+      "sha256": "d4681f18dc3d8f3ff1b726fa21d954633e5cdbf041aa8c6ec96c82fd2e2b4a43",
+      "bytes": 14871
+    },
+    "skills/super-cad-residential/tests/test_swing.py": {
+      "sha256": "d980e05312485f28d4b2ac44a623219c84b8c4bc290182a5ce3e88b20d6df7de",
+      "bytes": 5177
+    },
+    "skills/super-cad-review/agents/openai.yaml": {
+      "sha256": "d3d0e3ef87c2880166e11d942435fe85f17695954bd218349e02862ad3e7e0a2",
+      "bytes": 639
+    },
+    "skills/super-cad-review/assets/criteria.json": {
+      "sha256": "93b10aeee1ff6f8681ae4e1353aa9ca3d7597059a23d05d2104c0160183fd1a7",
+      "bytes": 22214
+    },
+    "skills/super-cad-review/assets/review.css": {
+      "sha256": "be3b4d66147cd623e1e0d156a16537716384d1a93aa8bdf517ce18126261678f",
+      "bytes": 16311
+    },
+    "skills/super-cad-review/references/building.md": {
+      "sha256": "f85fd3d137cac1583e98a002cd2d483dba1304811933879ec439172cf604a2b5",
+      "bytes": 10179
+    },
+    "skills/super-cad-review/references/closure.md": {
+      "sha256": "7a45ab3650d1757a4008b7a30283a1faa975d5f36466c9a937f7eca19b2a58bc",
+      "bytes": 7367
+    },
+    "skills/super-cad-review/references/coverage.md": {
+      "sha256": "a213ff8568874acf1d19255b4c82fad382aff76cddba7cff82485373a26570a4",
+      "bytes": 8696
+    },
+    "skills/super-cad-review/references/delivery.md": {
+      "sha256": "cca1f18a45db80207922faef66f72d30e844d81c85f4e456e4e177a66787b704",
+      "bytes": 12928
+    },
+    "skills/super-cad-review/references/full_project.md": {
+      "sha256": "0ca8bf04d72539a73201697211113ec1b6dc51bb73f495e9b46de17a243867e4",
+      "bytes": 9687
+    },
+    "skills/super-cad-review/references/geometry.md": {
+      "sha256": "a2f3015ceee0fcedadf9236242cbc348f9bd6e43a49a7a9fd35a0f12d2d7dc44",
+      "bytes": 5850
+    },
+    "skills/super-cad-review/references/housing.md": {
+      "sha256": "71711c7a974672081ac24893e5a964b932bcabfc6ba670d95675560e30ef007d",
+      "bytes": 7525
+    },
+    "skills/super-cad-review/references/independent.md": {
+      "sha256": "ddcf67d0a1d6c47c8e3899c2eca7059e19632256d56482a96dff4f80665faddd",
+      "bytes": 9822
+    },
+    "skills/super-cad-review/references/knowledge.md": {
+      "sha256": "152c0324609b22bc028b1702229ee11a7e8230a2f27b1f3d173f1f41e6a51b5f",
+      "bytes": 8308
+    },
+    "skills/super-cad-review/references/measurements.md": {
+      "sha256": "3b8420e37e604a4ae3afec28c60cf09a4debaf847889e4b2832cd61b4390789d",
+      "bytes": 7307
+    },
+    "skills/super-cad-review/references/multi_sheet.md": {
+      "sha256": "21ffabd3aba0e9773db948af97385a1e8098d64849e18b727202ce2c381c2d7f",
+      "bytes": 7522
+    },
+    "skills/super-cad-review/references/scope.md": {
+      "sha256": "c65decd8d37b0d0ea04d3b79d1b421722ac63193399f4bfa472dc4c98f159575",
+      "bytes": 6662
+    },
+    "skills/super-cad-review/references/topology.md": {
+      "sha256": "c721ff6c2de97aa1099ab38672f89c13f9bb7c37dcb7332f136ee6947f8c9a0c",
+      "bytes": 7611
+    },
+    "skills/super-cad-review/references/tower.md": {
+      "sha256": "3430947a212d50f7eb31d7e1c4f4a61c2ccac6b76ab2d4429008965131aa703e",
+      "bytes": 10931
+    },
+    "skills/super-cad-review/scripts/building.py": {
+      "sha256": "7c542941a55346f064b8d1a46ffdf13e1f844511a64498ff9c78f4e3996d994e",
+      "bytes": 15632
+    },
+    "skills/super-cad-review/scripts/check_coverage.py": {
+      "sha256": "d76871e475becf32bd00829e5204b8b741761083d8a654b818b5aba7a9597771",
+      "bytes": 8509
+    },
+    "skills/super-cad-review/scripts/check_dispositions.py": {
+      "sha256": "ee65fdd9a6d1b8e66f1f1a7dc2be81b829de42e271f28176ae80ddea53efaf5c",
+      "bytes": 3325
+    },
+    "skills/super-cad-review/scripts/check_register.py": {
+      "sha256": "fd8eac806d669a555ffd2b210cbd00e786e70c6fed27ec8e78be036c3292760c",
+      "bytes": 3327
+    },
+    "skills/super-cad-review/scripts/clause_index.py": {
+      "sha256": "ae40eee281e6869627545359405d420c5fe35e260e2e839055b08daa19a93168",
+      "bytes": 2136
+    },
+    "skills/super-cad-review/scripts/clause_locator.py": {
+      "sha256": "0b7f40815162e65556c98d9743216269cf492d23420a98fbc5d4dafe7d67e300",
+      "bytes": 1936
+    },
+    "skills/super-cad-review/scripts/clear_view.py": {
+      "sha256": "bceb48af568b928831820667565e0798fb0f06148aaa204065d0ffabc0175085",
+      "bytes": 4835
+    },
+    "skills/super-cad-review/scripts/corridor_check.py": {
+      "sha256": "296e793e12c8e7821e62e1b3ddbd518535a8528683084ba48d368d80de9ded78",
+      "bytes": 2145
+    },
+    "skills/super-cad-review/scripts/full_review.py": {
+      "sha256": "be4d0c2c79590a1a913a884b20d204a1e0306c5cedad75e5146f754b3be49605",
+      "bytes": 5541
+    },
+    "skills/super-cad-review/scripts/housing_measures.py": {
+      "sha256": "66c3297803b0bac0d7911cfa0d4616ced981a38ce1e00ee836bbfcbdccccda8d",
+      "bytes": 4460
+    },
+    "skills/super-cad-review/scripts/housing_scope.py": {
+      "sha256": "9d8e6a71d14acd74cc4ff8fbdb0d694e0ab26f235e403db2fdab47b4e33ada33",
+      "bytes": 8766
+    },
+    "skills/super-cad-review/scripts/independent_scan.py": {
+      "sha256": "ba566ab3a3d65f6f5c37758345ad7096b88008909478ad156dfc0132a1a2cd1a",
+      "bytes": 9137
+    },
+    "skills/super-cad-review/scripts/joint_audit.py": {
+      "sha256": "3142d8433d9f0b604ee5083445ebabeaf411bd675c82a042fe632e5e4a5b6a20",
+      "bytes": 7669
+    },
+    "skills/super-cad-review/scripts/joint_scope.py": {
+      "sha256": "0da0436453071d97255f4f46e333af181a7f2312f20cc133280dd7ec47189206",
+      "bytes": 11484
+    },
+    "skills/super-cad-review/scripts/knowledge_access.py": {
+      "sha256": "95ab2afa2563f56f14757bd78039dc4bf236343fd625935855128f09dc412539",
+      "bytes": 7137
+    },
+    "skills/super-cad-review/scripts/landing_scan.py": {
+      "sha256": "2f33b71ef5a1ee06cc4c1e05fb21137f804734ad6d1c21714bcfc85408030004",
+      "bytes": 2675
+    },
+    "skills/super-cad-review/scripts/obligation_check.py": {
+      "sha256": "1243e2f1048d58197a50c2880c22c230acb0ee73ef7bb7507cba98ba981e500a",
+      "bytes": 11174
+    },
+    "skills/super-cad-review/scripts/path_chain.py": {
+      "sha256": "af8ab7c02a290ac1ea0923dbf2cd396197fc3a42ba54ccc0c53527d9ef618fb1",
+      "bytes": 3128
+    },
+    "skills/super-cad-review/scripts/plan_checks.py": {
+      "sha256": "6c84bb7b0308631cf4e8fbfe1f0c5ef713bf5d8a3593c2032a7b968b73978d47",
+      "bytes": 6334
+    },
+    "skills/super-cad-review/scripts/plan_symbols.py": {
+      "sha256": "68ed67f294323a070dd19bc5fea635bcd6628092a4b7f11b4480a2120900e7dd",
+      "bytes": 9501
+    },
+    "skills/super-cad-review/scripts/plan_topology.py": {
+      "sha256": "f49ddac871f4d7ba1ae6417937c40108a30962a3abc3a0d236eb5699b754d60d",
+      "bytes": 12225
+    },
+    "skills/super-cad-review/scripts/print_review.cjs": {
+      "sha256": "8976ef930c4e44975be0c2e478dc25992de971449bd1b479417cd0b20b6590f0",
+      "bytes": 5959
+    },
+    "skills/super-cad-review/scripts/read_plan.mjs": {
+      "sha256": "2d5601d6e36bd85773cc225fb8aede49715d20a8ea0c221e75f8c3fc4550e051",
+      "bytes": 1354
+    },
+    "skills/super-cad-review/scripts/registration.py": {
+      "sha256": "0527bac831bc0b4d3bceed33156746338577d075d57b399fa86a094eb83cfdb8",
+      "bytes": 5246
+    },
+    "skills/super-cad-review/scripts/report_pdf.py": {
+      "sha256": "0d0260b027d14d650a6c776c9298150d54e55aeab55165bb030c64b5508e4fd5",
+      "bytes": 3580
+    },
+    "skills/super-cad-review/scripts/report_text.py": {
+      "sha256": "b617f2b4a6a04829341a235647c012324526df39e34fad21c23d4ef1643ebc8b",
+      "bytes": 1918
+    },
+    "skills/super-cad-review/scripts/review_basis.py": {
+      "sha256": "2614da084cd1dfdcc15bcf2a88acbcb8cf68abf9f0a849fb2ba2c7da746e9050",
+      "bytes": 10501
+    },
+    "skills/super-cad-review/scripts/review_book.py": {
+      "sha256": "3034c9a40f0bf473a7514b30a34fec5844b5d38438499cae7bf0135db439e28b",
+      "bytes": 12646
+    },
+    "skills/super-cad-review/scripts/route_cuts.py": {
+      "sha256": "cf6840c647119e21e8809db5e2591ae6e50fd80cdc461459c01b685c444a9cd7",
+      "bytes": 3404
+    },
+    "skills/super-cad-review/scripts/route_surfaces.py": {
+      "sha256": "62d285e9357fbfc638bd0677f336e0adf167f51dc582162f207589c3dea82e02",
+      "bytes": 3584
+    },
+    "skills/super-cad-review/scripts/section_survey.py": {
+      "sha256": "fc23d8c91e6162495642e2401017a3905606e166d8413cf685d495729621a712",
+      "bytes": 5485
+    },
+    "skills/super-cad-review/scripts/swing_scan.py": {
+      "sha256": "f9b5eeb9db1db48e4d33928c03d68b72f509424f52063c19e75119471e12d724",
+      "bytes": 6065
+    },
+    "skills/super-cad-review/scripts/tower_audit.py": {
+      "sha256": "df315eef52411b6bb2d0be5892a0a909821c31b256a783726576c4f7f14c3912",
+      "bytes": 8196
+    },
+    "skills/super-cad-review/scripts/verify_review.py": {
+      "sha256": "e16a3d6ae225eb594e4605d3ad012c662283bc895fcb5223eb78445d14af84b8",
+      "bytes": 4872
+    },
+    "skills/super-cad-review/SKILL.md": {
+      "sha256": "fd710e99b3380e9ef6ddf4b2f69dcc70d6a9bb38a358ab1cd33482af9baa2fcf",
+      "bytes": 6845
+    },
+    "skills/super-cad-review/tests/test_building.py": {
+      "sha256": "412ed5db6514756fef197add30fc2dc17ae91cb988584a95840c70a8971ff871",
+      "bytes": 16005
+    },
+    "skills/super-cad-review/tests/test_corridor.py": {
+      "sha256": "54baf7cffc1b15a30c0443b72e3fd6ddceb845db201600dc0058e177710ce120",
+      "bytes": 1159
+    },
+    "skills/super-cad-review/tests/test_coverage.py": {
+      "sha256": "50e3f32e3527f49d36ee45d4c27573ee99ed11ebbf0bbf806c5fbfadc0c0cc3b",
+      "bytes": 19216
+    },
+    "skills/super-cad-review/tests/test_dispositions.py": {
+      "sha256": "249c996348d617582e06f280d8f7562ba5721b327581e882a24f6ae1ce4e149b",
+      "bytes": 1790
+    },
+    "skills/super-cad-review/tests/test_full_review.py": {
+      "sha256": "f42ad555e8fefe98aa680c3d8bb3c875014141bbe52351d4e69c1201688bc5e1",
+      "bytes": 4023
+    },
+    "skills/super-cad-review/tests/test_housing_measures.py": {
+      "sha256": "71287659261e964594b1230cebab189a6bb7eaf5a701a4c2504df09165bb5f70",
+      "bytes": 8314
+    },
+    "skills/super-cad-review/tests/test_housing_scope.py": {
+      "sha256": "e827a415eef39d0d6dfb935a5690314fb857376a30110c0a9cf02bc72ec1c017",
+      "bytes": 5617
+    },
+    "skills/super-cad-review/tests/test_independent.py": {
+      "sha256": "5da0d699a6a6bba20a6514ab584384870147ad5a8914d45ab3e2e1062ed7900e",
+      "bytes": 1952
+    },
+    "skills/super-cad-review/tests/test_joint.py": {
+      "sha256": "1e49a3513fec0e3f6231295863e86b95b66af74512c380bb359f523e8a1d8a03",
+      "bytes": 5425
+    },
+    "skills/super-cad-review/tests/test_knowledge.py": {
+      "sha256": "5d0ea25722ceac87267b211cdcf5c4eccbb63120b86784824a33fa1ff961ea0d",
+      "bytes": 7247
+    },
+    "skills/super-cad-review/tests/test_landing.py": {
+      "sha256": "9cf958435b861ce1cf5dfed5cfe58ac2f5161b78332a221be1222387a002540e",
+      "bytes": 1985
+    },
+    "skills/super-cad-review/tests/test_path_chain.py": {
+      "sha256": "0e0c2eb726bf540917f979347f0271860f1885bca6c7a546bc0b97048e309386",
+      "bytes": 6356
+    },
+    "skills/super-cad-review/tests/test_plan_checks.py": {
+      "sha256": "adeb2f444ad0f84f2c7cf286a96cf80474f79728427f38e79d79c8f181673ffc",
+      "bytes": 2726
+    },
+    "skills/super-cad-review/tests/test_register.py": {
+      "sha256": "c9047d507b2082a412c79a101558027122f285cab62a94994da43c779f9efc50",
+      "bytes": 1934
+    },
+    "skills/super-cad-review/tests/test_registration.py": {
+      "sha256": "c7ce6a6518a2b07ff608f253968502325ca01c7c54a9ec0dd42c354df61e7ed2",
+      "bytes": 4437
+    },
+    "skills/super-cad-review/tests/test_report_text.py": {
+      "sha256": "4a80e367fc187effd51fb91b78a57f95a86cc16feed8d4be212995e5d32a5ac4",
+      "bytes": 4026
+    },
+    "skills/super-cad-review/tests/test_review.py": {
+      "sha256": "d7d98a3fab6140caef3eaf8fb96cee2c20e2ba20e8e47bed6c89c393f4531c06",
+      "bytes": 3182
+    },
+    "skills/super-cad-review/tests/test_route_cuts.py": {
+      "sha256": "9e64ea57a9438f49ac97d09553a657a08de12bbfeadd796ba7415cd9bdffd2e5",
+      "bytes": 2744
+    },
+    "skills/super-cad-review/tests/test_section_survey.py": {
+      "sha256": "2129191a7ab3dbd7efa6560ae04af10534b9fc2e85528107babb80e531b34725",
+      "bytes": 1680
+    },
+    "skills/super-cad-review/tests/test_source_tree.py": {
+      "sha256": "8ce60e206a5ec658768da36f9e59dbe4cb0579407a9f42616dd0c0d3dfb9dbf0",
+      "bytes": 16420
+    },
+    "skills/super-cad-review/tests/test_swing_scan.py": {
+      "sha256": "2e24c857e740697c7614a41dcad63dd445e9a370cd0c0fb8384effe06539767b",
+      "bytes": 1560
+    },
+    "skills/super-cad-review/tests/test_topology.py": {
+      "sha256": "d34f0c32952ca47eb175d3f58281107b9e06c801cf1653f8fae24a65f8a7ac7c",
+      "bytes": 3083
+    },
+    "skills/super-cad-review/tests/test_tower.py": {
+      "sha256": "024dfc3bc2f6c65ccf3edf84e39b7a184da7d5208dff7a5fc7e61e3378f1c33c",
+      "bytes": 7503
+    },
+    "skills/super-cad-review/tests/test_trace.py": {
+      "sha256": "ce1ef9446ed236b604570419fc84453f56bdfc8c254fa0846032d66add111789",
+      "bytes": 1104
+    }
+  }
+}

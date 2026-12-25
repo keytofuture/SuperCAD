@@ -1,0 +1,5 @@
+# Keep user-provided company titleblocks and sample DWGs local; never commit them.
+*.dwg
+*.dxf
+*.bak
+user_frames.json

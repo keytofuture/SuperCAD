@@ -1,0 +1,28 @@
+# User-supplied company/personal titleblock & sample drawings (never commit to public repo)
+skills/super-cad-residential/assets/templates/user/*.dwg
+skills/super-cad-residential/assets/templates/user/*.dxf
+skills/super-cad-residential/assets/templates/user/*.bak
+skills/super-cad-residential/assets/templates/user/user_frames.json
+
+# Drawings anywhere in workspace
+*.dwg
+*.dxf
+*.dwl
+*.dwl2
+*.bak
+
+# Python & Node artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+node_modules/
+
+# Logs, temp files, secrets
+*.log
+*.tmp
+.env
+.env.*
+Thumbs.db
+desktop.ini
+.DS_Store

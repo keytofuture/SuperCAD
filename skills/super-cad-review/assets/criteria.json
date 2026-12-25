@@ -1,0 +1,777 @@
+{
+  "sources": {
+    "fire": {
+      "edition": "GB 55037-2022",
+      "start": "2023-06-01",
+      "notice": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_17339_770016.html",
+      "text": "https://js.119.gov.cn/group1/M00/01/D6/rBPe7Wi5YSWATAAkABU9IFBisPA109.pdf",
+      "note": "全文强制。核实项目过渡条件、专规及后续公告"
+    },
+    "civil": {
+      "edition": "GB 55031-2022",
+      "start": "2023-03-01",
+      "notice": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2022/art_17339_767703.html",
+      "text": "https://gf.cabr-fire.com/m/article-41805.htm",
+      "note": "全文强制。楼梯使用场景、专规和表注另核"
+    },
+    "access": {
+      "edition": "GB 55019-2021",
+      "start": "2022-04-01",
+      "notice": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2021/art_17339_762461.html",
+      "text": "https://snamr.shaanxi.gov.cn/sy/ztzl/sbgxhxfpyjhx/bzcx/gjbz/202410/P020250320617603414157.pdf",
+      "note": "全文强制。区分新扩建与改造、手动与自动"
+    },
+    "housing": {
+      "edition": "GB 55038-2025",
+      "start": "2025-05-01",
+      "notice": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2025/art_66adac27fa2144bb86f98fe4c297efd6.html",
+      "text": "https://ghzrzyw.beijing.gov.cn/biaozhunguanli/bzzl/202506/P020250609570099619169.pdf",
+      "note": "住宅项目规范。复核项目地域、过渡期和工程性质。最高入户层楼面高差、消防建筑高度和层高分别取证。"
+    },
+    "design": {
+      "edition": "GB 50016-2014（2018年版）",
+      "start": "2018-10-01",
+      "notice": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_17339_770016.html",
+      "text": "https://js.119.gov.cn/202509/fe45189e7ac74137983ba8a111eea40c_c_dfadf49e96c54e558922.html",
+      "note": "部分条款废止。须对照公告逐款查，未列废止也要核冲突，不直接称强条"
+    }
+  },
+  "rules": [
+    {
+      "id": "exit_door",
+      "source": "fire",
+      "clause": "7.1.4",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 800,
+      "topic": "疏散出口门通行净宽",
+      "conditions": "叠加专项、人数和首层外门要求"
+    },
+    {
+      "id": "outdoor_stair",
+      "source": "fire",
+      "clause": "7.1.4",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 800,
+      "topic": "室外疏散梯净宽",
+      "conditions": "别套到室内"
+    },
+    {
+      "id": "evacuation_corridor",
+      "source": "fire",
+      "clause": "7.1.4",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1100,
+      "topic": "疏散走道有效净宽",
+      "conditions": "同核公共走廊、专项、人数和开启全程"
+    },
+    {
+      "id": "discharge",
+      "source": "fire",
+      "clause": "7.1.4",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1100,
+      "topic": "首层疏散外门净宽",
+      "conditions": "只对适用首层疏散外门，住宅直通室外地面的户门分别核验"
+    },
+    {
+      "id": "escape_height",
+      "source": "fire",
+      "clause": "7.1.5",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 2100,
+      "topic": "疏散通道走道出口净高",
+      "conditions": "仅认剖面或可见标高链"
+    },
+    {
+      "id": "swing",
+      "source": "fire",
+      "clause": "7.1.6",
+      "unit": "bool",
+      "op": "==",
+      "limit": 1,
+      "topic": "依法应顺疏散方向开启的门",
+      "conditions": "核楼梯间与前室、出口性质、人员及例外，户门与套内门不可预设为必需外开"
+    },
+    {
+      "id": "clear_loss",
+      "source": "fire",
+      "clause": "7.1.7",
+      "unit": "mm",
+      "op": "<=",
+      "limit": 0,
+      "topic": "全开后平台或走道有效净宽损失",
+      "conditions": "区分富余区与有效带，先证服务范围及有效宽"
+    },
+    {
+      "id": "lobby_home",
+      "source": "fire",
+      "clause": "7.1.8",
+      "unit": "m2",
+      "op": ">=",
+      "limit": 4.5,
+      "topic": "住宅防烟楼梯间独立前室使用面积",
+      "conditions": "核剪刀梯与共用条件"
+    },
+    {
+      "id": "lobby_home_joint",
+      "source": "fire",
+      "clause": "7.1.8",
+      "unit": "m2",
+      "op": ">=",
+      "limit": 6,
+      "topic": "住宅防烟梯与消防电梯合用前室使用面积",
+      "conditions": "住宅剪刀梯共用再合用另核GB50016第5.5.28条及现行性，勿按普通合用放行"
+    },
+    {
+      "id": "lift_side",
+      "source": "fire",
+      "clause": "2.2.8",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 2400,
+      "topic": "消防电梯前室短边",
+      "conditions": "核消防电梯前室或合用前室身份，核实短边净量线和适用例外"
+    },
+    {
+      "id": "lift_lobby",
+      "source": "fire",
+      "clause": "2.2.8",
+      "unit": "m2",
+      "op": ">=",
+      "limit": 6,
+      "topic": "消防电梯独立前室使用面积",
+      "conditions": "与楼梯合用按7.1.8"
+    },
+    {
+      "id": "exit_spacing",
+      "source": "design",
+      "clause": "5.5.2",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 5000,
+      "topic": "住宅单元每层相邻安全出口最近边缘水平距离",
+      "conditions": "先明示出口身份与相邻关系，户门、卧室门不可直接当作两个单元出口"
+    },
+    {
+      "id": "rail_gap",
+      "source": "civil",
+      "clause": "5.3.3",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 40,
+      "topic": "公共楼梯靠墙扶手边缘至完成面间距",
+      "conditions": "区分净宽量线"
+    },
+    {
+      "id": "turn",
+      "source": "civil",
+      "clause": "5.3.5",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1200,
+      "topic": "变向休息平台宽",
+      "conditions": "另核不小于梯段净宽及中间实体墙"
+    },
+    {
+      "id": "solid_turn",
+      "source": "civil",
+      "clause": "5.3.5",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1300,
+      "topic": "变向平台中间实体墙扶手转向端净宽",
+      "conditions": "核部位"
+    },
+    {
+      "id": "straight",
+      "source": "civil",
+      "clause": "5.3.5",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 900,
+      "topic": "直跑楼梯中间平台宽",
+      "conditions": "直跑且中间"
+    },
+    {
+      "id": "facing",
+      "source": "civil",
+      "clause": "5.3.6",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 600,
+      "topic": "公共楼梯间正对梯段的门扇至踏步边缘",
+      "conditions": "核上下行、实际开位、梯段首级与说明图，斜邻不套"
+    },
+    {
+      "id": "flight_min",
+      "source": "civil",
+      "clause": "5.3.8",
+      "unit": "count",
+      "op": ">=",
+      "limit": 2,
+      "topic": "公共楼梯每段级数下限",
+      "conditions": "专项另核"
+    },
+    {
+      "id": "flight_max",
+      "source": "civil",
+      "clause": "5.3.8",
+      "unit": "count",
+      "op": "<=",
+      "limit": 18,
+      "topic": "公共楼梯每段级数上限",
+      "conditions": "核级数而非线数"
+    },
+    {
+      "id": "barrierfree",
+      "source": "access",
+      "clause": "2.2.2",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1200,
+      "topic": "无障碍通道有效通行宽",
+      "conditions": "核连续线及扶手内缘。核条文说明中客房、住房、居室套内和户内范围"
+    },
+    {
+      "id": "rise",
+      "source": "access",
+      "clause": "2.3.1",
+      "unit": "mm",
+      "op": "<=",
+      "limit": 750,
+      "topic": "轮椅坡道单段提升",
+      "conditions": "核纵坡横坡及受限条件"
+    },
+    {
+      "id": "ramp",
+      "source": "access",
+      "clause": "2.3.2",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1200,
+      "topic": "轮椅坡道净宽",
+      "conditions": "核扶手净面与转角。核条文说明中客房、住房、居室套内和户内范围"
+    },
+    {
+      "id": "ramp_landing",
+      "source": "access",
+      "clause": "2.3.3",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1500,
+      "topic": "轮椅坡道起终点和休息平台水平长度",
+      "conditions": "净宽另核且无侵占。核条文说明中客房、住房、居室套内和户内范围"
+    },
+    {
+      "id": "entry",
+      "source": "access",
+      "clause": "2.4.2",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1500,
+      "topic": "非平坡无障碍入口门前平台全开后净深",
+      "conditions": "平坡例外另判"
+    },
+    {
+      "id": "manual_new",
+      "source": "access",
+      "clause": "2.5.4",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 900,
+      "topic": "新建扩建无障碍通道手动门开启净宽",
+      "conditions": "核工程类别及门框"
+    },
+    {
+      "id": "manual_retrofit",
+      "source": "access",
+      "clause": "2.5.4",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 800,
+      "topic": "既有无障碍改造或改建手动门开启净宽",
+      "conditions": "另查消防与专规"
+    },
+    {
+      "id": "automatic",
+      "source": "access",
+      "clause": "2.5.5",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1000,
+      "topic": "无障碍自动门开启净宽",
+      "conditions": "核开启形式"
+    },
+    {
+      "id": "double_entry",
+      "source": "access",
+      "clause": "2.5.7",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1500,
+      "topic": "无障碍连续两道门扣除摆动空间后净距",
+      "conditions": "核连续通行关系"
+    },
+    {
+      "id": "home_corridor",
+      "source": "housing",
+      "clause": "4.2.1",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1200,
+      "topic": "住宅公共走廊净宽",
+      "conditions": "先证服务多户的公共走廊，再并核防火、无障碍和户门开扇占用，区分套内过道"
+    },
+    {
+      "id": "bed_area",
+      "source": "housing",
+      "clause": "4.1.1",
+      "unit": "m2",
+      "op": ">=",
+      "limit": 5,
+      "topic": "卧室使用面积",
+      "conditions": "普通卧室，兼起居室者另查"
+    },
+    {
+      "id": "combined_bed_area",
+      "source": "housing",
+      "clause": "4.1.1",
+      "unit": "m2",
+      "op": ">=",
+      "limit": 9,
+      "topic": "兼起居室的卧室使用面积",
+      "conditions": "须有同室兼用证据，单独起居室不套"
+    },
+    {
+      "id": "bed_short",
+      "source": "housing",
+      "clause": "4.1.1",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1800,
+      "topic": "卧室短边净宽",
+      "conditions": "核真实完成面，异形轮廓另核量线"
+    },
+    {
+      "id": "home_floor",
+      "source": "housing",
+      "clause": "4.1.2",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 3000,
+      "topic": "新建住宅层高",
+      "conditions": "楼层标高基准一致，不能用净高或块自带高度代替",
+      "works": "new"
+    },
+    {
+      "id": "wet_clear_height",
+      "source": "housing",
+      "clause": "4.1.2",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 2200,
+      "topic": "新建住宅厨卫净高",
+      "conditions": "分别核完成地面至最低控制面和管线降板影响",
+      "works": "new"
+    },
+    {
+      "id": "kitchen_area",
+      "source": "housing",
+      "clause": "4.1.4",
+      "unit": "m2",
+      "op": ">=",
+      "limit": 3.5,
+      "topic": "厨房使用面积",
+      "conditions": "按可确证的功能边界闭合，不并入餐厅和生活阳台"
+    },
+    {
+      "id": "bath_area",
+      "source": "housing",
+      "clause": "4.1.6",
+      "unit": "m2",
+      "op": ">=",
+      "limit": 2.5,
+      "topic": "三件卫生器具集中配置的卫生间使用面积",
+      "conditions": "须核集中布置的器具种类和配置方式，分设另查"
+    },
+    {
+      "id": "wet_offset",
+      "source": "housing",
+      "clause": "4.1.12",
+      "unit": "mm",
+      "op": "<=",
+      "limit": 15,
+      "topic": "厨卫或封闭阳台相邻地面高差绝对值",
+      "conditions": "逐个交界核完成面，斜坡过渡另查"
+    },
+    {
+      "id": "home_sill",
+      "source": "housing",
+      "clause": "4.1.12",
+      "unit": "mm",
+      "op": "<=",
+      "limit": 15,
+      "topic": "户门门槛高度与门内外高差",
+      "conditions": "门槛与内外地面分别建键，均按完成面实测绝对值"
+    },
+    {
+      "id": "hall_entrance",
+      "source": "housing",
+      "clause": "4.1.13",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1100,
+      "topic": "套内入口过道净宽",
+      "conditions": "核实际入户段，剔除突出物"
+    },
+    {
+      "id": "hall_living",
+      "source": "housing",
+      "clause": "4.1.13",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1000,
+      "topic": "通往卧室或起居室的套内过道净宽",
+      "conditions": "按通达对象判，兼作入口另核"
+    },
+    {
+      "id": "hall_service",
+      "source": "housing",
+      "clause": "4.1.13",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 900,
+      "topic": "通往厨卫或贮藏室的套内过道净宽",
+      "conditions": "兼通卧室或兼入口时不能只算此项"
+    },
+    {
+      "id": "home_new",
+      "source": "housing",
+      "clause": "4.1.14",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 900,
+      "topic": "新建住宅户门通行净宽",
+      "conditions": "实测有效通行宽，另核无障碍和疏散要求",
+      "works": "new"
+    },
+    {
+      "id": "home_retrofit",
+      "source": "housing",
+      "clause": "4.1.14",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 800,
+      "topic": "既有住宅改造户门通行净宽",
+      "conditions": "需证实既有改造范围，不得用于新增住宅户门",
+      "works": "retrofit"
+    },
+    {
+      "id": "bed_door",
+      "source": "housing",
+      "clause": "4.1.14",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 800,
+      "topic": "卧室门通行净宽",
+      "conditions": "按实际服务房间区分户门和卧室门"
+    },
+    {
+      "id": "wet_door",
+      "source": "housing",
+      "clause": "4.1.14",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 700,
+      "topic": "厨卫门通行净宽",
+      "conditions": "另核预留无障碍改造条件和开启影响"
+    },
+    {
+      "id": "balcony_guard",
+      "source": "housing",
+      "clause": "4.1.15",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1200,
+      "topic": "阳台防护栏杆净高",
+      "conditions": "核完成面、可踏面和立剖节点"
+    },
+    {
+      "id": "balcony_gap",
+      "source": "housing",
+      "clause": "4.1.15",
+      "unit": "mm",
+      "op": "<=",
+      "limit": 110,
+      "topic": "阳台栏杆竖杆净距",
+      "conditions": "按最大净距，不代替防攀判断"
+    },
+    {
+      "id": "corridor_height",
+      "source": "housing",
+      "clause": "4.2.1",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 2200,
+      "topic": "住宅公共走廊净高",
+      "conditions": "受梁、吊顶与管线影响的各段分别取证"
+    },
+    {
+      "id": "home_stair_low",
+      "source": "housing",
+      "clause": "4.2.2",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1000,
+      "topic": "低高差且一边设栏杆的公共梯段净宽",
+      "conditions": "最高入户层楼面距室外设计地面不超过15m且一边设栏杆，另查防火"
+    },
+    {
+      "id": "home_stair_standard",
+      "source": "housing",
+      "clause": "4.2.2",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1100,
+      "topic": "其他明确适用的住宅公共梯段净宽",
+      "conditions": "最高入户层高差超过15m，或不超过15m且两侧为墙，另查防火"
+    },
+    {
+      "id": "home_tread",
+      "source": "housing",
+      "clause": "4.2.2",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 260,
+      "topic": "住宅公共楼梯踏步宽",
+      "conditions": "逐级核宽与一致性，套内梯不套用"
+    },
+    {
+      "id": "home_riser",
+      "source": "housing",
+      "clause": "4.2.2",
+      "unit": "mm",
+      "op": "<=",
+      "limit": 175,
+      "topic": "住宅公共楼梯踏步高",
+      "conditions": "只取可见标高或大样，逐级复核一致性"
+    },
+    {
+      "id": "home_access_entry",
+      "source": "housing",
+      "clause": "4.2.7",
+      "unit": "count",
+      "op": ">=",
+      "limit": 1,
+      "topic": "每住宅单元无障碍公共出入口数量",
+      "conditions": "以整条无障碍路线证实资格"
+    },
+    {
+      "id": "home_common_door",
+      "source": "housing",
+      "clause": "4.2.7",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1100,
+      "topic": "住宅公共出入口外门通行净宽",
+      "conditions": "户门分开，双扇门另核至少一扇"
+    },
+    {
+      "id": "home_entry_leaf",
+      "source": "housing",
+      "clause": "4.2.7",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 800,
+      "topic": "住宅公共出入口双扇外门最大单扇通行净宽",
+      "conditions": "仅双扇，另核总净宽，不能将门洞平分"
+    },
+    {
+      "id": "home_entry_apron",
+      "source": "housing",
+      "clause": "4.2.7",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1500,
+      "topic": "住宅非平坡公共出入口平台净深",
+      "conditions": "从门扇开启时的最远点量至平台边缘"
+    },
+    {
+      "id": "home_common_guard",
+      "source": "housing",
+      "clause": "4.2.8",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1200,
+      "topic": "住宅公共临空处栏杆净高",
+      "conditions": "先核外廊、回廊、上人屋面等临空属性及起量面"
+    },
+    {
+      "id": "home_escape_low",
+      "source": "fire",
+      "clause": "7.1.4",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1000,
+      "topic": "符合特定条件的住宅室内疏散楼梯净宽",
+      "conditions": "消防建筑高度不大于18m且一边设栏杆，同时核住宅公共梯段"
+    },
+    {
+      "id": "home_escape_standard",
+      "source": "fire",
+      "clause": "7.1.4",
+      "unit": "mm",
+      "op": ">=",
+      "limit": 1100,
+      "topic": "其他住宅室内疏散楼梯净宽",
+      "conditions": "先核消防建筑高度与栏杆分支，另核公共楼梯和应需宽度"
+    }
+  ],
+  "reading": [
+    {
+      "source": "fire",
+      "clause": "4.1.7",
+      "topic": "消防水泵房位置、耐火构造、埋深、疏散门去向及防淹"
+    },
+    {
+      "source": "fire",
+      "clause": "4.1.8",
+      "topic": "消防控制室位置与出口"
+    },
+    {
+      "source": "fire",
+      "clause": "6.4.1",
+      "topic": "防火门自动关闭和烟密闭"
+    },
+    {
+      "source": "fire",
+      "clause": "6.4.2",
+      "topic": "甲级门触发位置与多重条件"
+    },
+    {
+      "source": "fire",
+      "clause": "6.4.3",
+      "topic": "防火门等级、建筑高度和直通室外例外"
+    },
+    {
+      "source": "fire",
+      "clause": "7.1.2",
+      "topic": "上下层所需净宽的最大值及方向"
+    },
+    {
+      "source": "fire",
+      "clause": "7.1.10",
+      "topic": "地下、半地下、人防与地上楼梯分隔和出口，埋深与层数分别核"
+    },
+    {
+      "source": "fire",
+      "clause": "7.3.1",
+      "topic": "住宅单元逐层安全出口数量，按建筑高度、任一层面积和户门至出口距离分支"
+    },
+    {
+      "source": "fire",
+      "clause": "7.3.2",
+      "topic": "住宅楼梯类型、户门防火、通至屋面与多单元屋面连通"
+    },
+    {
+      "source": "civil",
+      "clause": "5.3.9",
+      "topic": "踏步高宽表及不适用建筑，核表注"
+    },
+    {
+      "source": "access",
+      "clause": "2.1.1",
+      "topic": "无障碍连续到达"
+    },
+    {
+      "source": "access",
+      "clause": "2.5.3",
+      "topic": "挡块门槛及高差过渡"
+    },
+    {
+      "source": "design",
+      "clause": "5.5.28",
+      "topic": "住宅剪刀梯前室共用与消防电梯再合用、面积和短边"
+    },
+    {
+      "source": "housing",
+      "clause": "4.2.2",
+      "topic": "最高入户层与室外设计地面高差、扶手和梯宽。另按防火建筑高度核对"
+    },
+    {
+      "source": "housing",
+      "clause": "4.1.14",
+      "topic": "新建与改造的住宅户门净宽"
+    },
+    {
+      "source": "housing",
+      "clause": "4.1.2",
+      "topic": "居室常规、局部净高与面积比例，坡屋顶单判"
+    },
+    {
+      "source": "housing",
+      "clause": "4.1.3",
+      "topic": "地下及半地下居住和厨房布置条件"
+    },
+    {
+      "source": "housing",
+      "clause": "4.1.6",
+      "topic": "卫生器具及预留条件，便器房与厨房开门关系"
+    },
+    {
+      "source": "housing",
+      "clause": "4.1.7",
+      "topic": "卫生间与下层异户卧室、起居室、厨房、餐厅的投影关系"
+    },
+    {
+      "source": "housing",
+      "clause": "4.1.15",
+      "topic": "阳台防攀、防坠、开敞及洗衣排水防水、分户隔板"
+    },
+    {
+      "source": "housing",
+      "clause": "4.1.16",
+      "topic": "临空外窗和凸窗防护触发条件与起算面"
+    },
+    {
+      "source": "housing",
+      "clause": "4.1.17",
+      "topic": "凹口宽深比例和居室开窗"
+    },
+    {
+      "source": "housing",
+      "clause": "4.2.3",
+      "topic": "卧室与电梯井道、机房等噪声振动源相邻关系"
+    },
+    {
+      "source": "housing",
+      "clause": "4.2.4",
+      "topic": "新建每单元电梯设置、轿厢类型与尺寸"
+    },
+    {
+      "source": "housing",
+      "clause": "6.1.4",
+      "topic": "卧室与相邻卫生间排水立管和噪声"
+    },
+    {
+      "source": "housing",
+      "clause": "6.2.1",
+      "topic": "逐套日照房间和分析结果"
+    },
+    {
+      "source": "housing",
+      "clause": "6.2.2",
+      "topic": "卧室、起居及厨房直接采光"
+    },
+    {
+      "source": "housing",
+      "clause": "6.3.3",
+      "topic": "整套和各房间有效自然通风开口，阳台及厨房叠加条件"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "mode": "custom",
+  "dwg": "my-titleblock.dwg",
+  "sha256": "<运行 setup_titleblock.py 时自动计算填入>",
+  "frame_layer": "A-图框",
+  "stamp_layer": "A-图框文字",
+  "stamp_name": "图签",
+  "title_attr": "图纸名称",
+  "discipline_attr": "专业",
+  "placeholder_values": ["必填", "非必填", "选填", "TBD", "待填"],
+  "options": [
+    {
+      "name": "A1图框",
+      "paper": [841.0, 594.0],
+      "usable": [25.0, 10.0, 751.0, 584.0],
+      "reserved": [[595.0, 12.0, 751.0, 42.0]],
+      "frame_block": "A1_FRAME",
+      "stamp_block": "A1_STAMP",
+      "offset": [0.0, 0.0]
+    },
+    {
+      "name": "A2图框",
+      "paper": [594.0, 420.0],
+      "usable": [25.0, 10.0, 504.0, 410.0],
+      "reserved": [[348.0, 12.0, 504.0, 42.0]],
+      "frame_block": "A2_FRAME",
+      "stamp_block": "A2_STAMP",
+      "offset": [0.0, 0.0]
+    }
+  ]
+}
